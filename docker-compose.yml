@@ -1,0 +1,18 @@
+services:
+  arch:
+    build: .
+    container_name: arch-base
+    hostname: arch
+    stdin_open: true   # docker run -i
+    tty: true          # docker run -t
+    restart: unless-stopped
+    volumes:
+      - arch-home:/root         # persist root home
+      - arch-pkg:/var/cache/pacman/pkg  # cache pacman packages
+    environment:
+      - LANG=en_US.UTF-8
+      - TZ=UTC
+
+volumes:
+  arch-home:
+  arch-pkg:
